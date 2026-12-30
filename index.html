@@ -33,7 +33,7 @@ input,select{font:inherit;font-weight:700;border-radius:14px;border:2px solid #f
 .note{font-size:14px;line-height:1.9;font-weight:700}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0}@media(max-width:380px){.grid{grid-template-columns:1fr 1fr}}
 .lcard{border:0;text-align:right;color:#fff;border-radius:18px;padding:13px 12px;font-size:17px;font-weight:900;box-shadow:0 6px 0 rgba(0,0,0,.4),0 12px 18px rgba(0,0,0,.35),inset 0 2px 3px rgba(255,255,255,.45);cursor:pointer;width:100%}
-.lcard small{display:block;font-size:12px;font-weight:700;opacity:.92;margin-top:5px}.licon{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;font-size:17px;background:rgba(255,255,255,.92);border-radius:50%;box-shadow:0 3px 0 rgba(0,0,0,.35),inset 0 1px 2px #fff;vertical-align:middle;margin-left:5px}.chips{display:flex;flex-wrap:wrap;gap:7px;justify-content:center}.chip{background:linear-gradient(#fff,#e6f7ec);color:#063d2a;font-weight:900;font-size:13px;padding:7px 11px;border-radius:999px;box-shadow:0 3px 0 #0a5c3c,0 6px 10px rgba(0,0,0,.25)}.egyrow{display:grid;grid-template-columns:1fr auto 1fr;gap:6px;align-items:center;background:#fff;color:#123;border-radius:15px;padding:10px;margin:8px 0;box-shadow:0 4px 0 #cfd8d3,0 8px 14px rgba(0,0,0,.22);font-weight:900;font-size:14px;text-align:center}.egyrow img{width:26px;height:26px;object-fit:contain;vertical-align:middle;background:#fff;border-radius:50%;box-shadow:0 2px 0 #cfd8d3}.egytime{color:#0a6b45;font-size:13px;white-space:nowrap}
+.lcard small{display:block;font-size:12px;font-weight:700;opacity:.92;margin-top:5px}.licon{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;font-size:17px;background:rgba(255,255,255,.92);border-radius:50%;box-shadow:0 3px 0 rgba(0,0,0,.35),inset 0 1px 2px #fff;vertical-align:middle;margin-left:5px}.chips{display:flex;flex-wrap:wrap;gap:7px;justify-content:center}.chip{background:linear-gradient(#fff,#e6f7ec);color:#063d2a;font-weight:900;font-size:13px;padding:7px 11px;border-radius:999px;box-shadow:0 3px 0 #0a5c3c,0 6px 10px rgba(0,0,0,.25)}.chip img{width:20px;height:20px;object-fit:contain;vertical-align:-5px;background:#fff;border-radius:50%;box-shadow:0 2px 0 #cfd8d3;margin-left:4px}.egyrow{display:grid;grid-template-columns:1fr auto 1fr;gap:6px;align-items:center;background:#fff;color:#123;border-radius:15px;padding:10px;margin:8px 0;box-shadow:0 4px 0 #cfd8d3,0 8px 14px rgba(0,0,0,.22);font-weight:900;font-size:14px;text-align:center}.egyrow img{width:26px;height:26px;object-fit:contain;vertical-align:middle;background:#fff;border-radius:50%;box-shadow:0 2px 0 #cfd8d3}.egytime{color:#0a6b45;font-size:13px;white-space:nowrap}
 .lcard:active{transform:translateY(4px)}
 .dayhead{text-align:center;font-size:23px;font-weight:900;color:#063d2a;background:linear-gradient(#ffe89a,#f5b921);border-radius:16px;padding:10px;margin:20px 0 4px;box-shadow:0 5px 0 #8a5f00}
 .back{font-size:17px}
@@ -47,7 +47,7 @@ footer{text-align:center;opacity:.85;font-weight:700;margin-top:22px;line-height
 <div class="logo">⚽</div>
 <div class="title">دوريات المشكاة</div>
 <div class="sub">كل دوري لوحده • المواعيد بتوقيت مصر وجنبها توقيت دولة الدوري</div>
-<div class="ver">الإصدار 3</div>
+<div class="ver">الإصدار 4</div>
 </header>
 <div id="home">
 <div class="datebig">دوس على الدوري اللي عايزه 👇</div>
@@ -57,6 +57,7 @@ footer{text-align:center;opacity:.85;font-weight:700;margin-top:22px;line-height
 <div id="leagueView" hidden>
 <div class="row" style="justify-content:flex-start"><button class="back" id="backBtn">▶ كل الدوريات</button><button id="refresh">🔄 تحديث</button></div>
 <div id="leagueTitle" style="margin-top:12px"></div>
+<div class="card"><div class="datebig" id="leagueNextTitle">أقرب المباريات</div><div id="leagueNext"><div class="empty">جاري تحميل المباريات…</div></div><div class="datebig" style="font-size:18px" id="leagueTeamsTitle">فرق الدوري</div><div class="chips" id="leagueTeams"></div></div>
 <div class="card note">
 🔔 <b>التنبيه قبل المباراة:</b> دوس «نبّهني» تحت أي مباراة واختار قبلها بكام دقيقة.
 التنبيه بيوصلك والبرنامج مفتوح، ولو عايز تنبيه والتليفون مقفول دوس «📅 للتقويم» وحط المباراة في تقويم تليفونك.
@@ -90,6 +91,7 @@ const LEAGUES=[
 ];
 const TZ={'egy':['Africa/Cairo','توقيت مصر'],'caf.champions':null,'caf.confed':null,'ksa.1':['Asia/Riyadh','توقيت السعودية'],'eng.1':['Europe/London','توقيت إنجلترا'],'esp.1':['Europe/Madrid','توقيت إسبانيا'],'ita.1':['Europe/Rome','توقيت إيطاليا'],'ger.1':['Europe/Berlin','توقيت ألمانيا'],'fra.1':['Europe/Paris','توقيت فرنسا'],'ned.1':['Europe/Amsterdam','توقيت هولندا'],'por.1':['Europe/Lisbon','توقيت البرتغال'],'uefa.champions':['Europe/Paris','توقيت أوروبا الوسطى'],'uefa.europa':['Europe/Paris','توقيت أوروبا الوسطى'],'uefa.europa.conf':['Europe/Paris','توقيت أوروبا الوسطى']};
 const AR={'Al Ahly':'الأهلي','Zamalek':'الزمالك','Pyramids':'بيراميدز','Al-Mokawloon al-Arab':'المقاولون العرب','ZED':'زد','Smouha':'سموحة','Al Masry':'المصري','Al-Masry':'المصري','Ismaily':'الإسماعيلي','Al Ittihad Alexandria':'الاتحاد السكندري','Ceramica Cleopatra':'سيراميكا كليوباترا','National Bank of Egypt':'البنك الأهلي','Modern Sport':'مودرن سبورت','Pharco':'فاركو','ENPPI':'إنبي','El Gouna':'الجونة','Talaea El Gaish':'طلائع الجيش','Haras El Hodoud':'حرس الحدود','Ghazl El Mahalla':'غزل المحلة','Petrojet':'بتروجيت','Wadi Degla':'وادي دجلة','Kahraba Ismailia':'كهرباء الإسماعيلية','Real Madrid':'ريال مدريد','Barcelona':'برشلونة','Atlético Madrid':'أتلتيكو مدريد','Manchester City':'مانشستر سيتي','Manchester United':'مانشستر يونايتد','Liverpool':'ليفربول','Arsenal':'أرسنال','Chelsea':'تشيلسي','Tottenham Hotspur':'توتنهام','Newcastle United':'نيوكاسل','Aston Villa':'أستون فيلا','Bayern Munich':'بايرن ميونيخ','Borussia Dortmund':'بوروسيا دورتموند','Paris Saint-Germain':'باريس سان جيرمان','Inter Milan':'إنتر ميلان','AC Milan':'ميلان','Juventus':'يوفنتوس','Napoli':'نابولي','Roma':'روما','Al-Hilal':'الهلال','Al-Nassr':'النصر','Al-Ittihad':'الاتحاد','Esperance':'الترجي','Wydad Casablanca':'الوداد','Raja Casablanca':'الرجاء','Mamelodi Sundowns':'صن داونز','Orlando Pirates':'أورلاندو بايرتس'};
+Object.assign(AR,{'Real Betis':'ريال بيتيس','Real Sociedad':'ريال سوسيداد','Villarreal':'فياريال','Sevilla':'إشبيلية','Valencia':'فالنسيا','Athletic Club':'أتلتيك بلباو','Girona':'جيرونا','Osasuna':'أوساسونا','Celta Vigo':'سيلتا فيغو','RCD Mallorca':'مايوركا','Getafe':'خيتافي','Rayo Vallecano':'رايو فايكانو','Espanyol':'إسبانيول','Deportivo Alavés':'ألافيس','Las Palmas':'لاس بالماس','Leganés':'ليغانيس','Real Valladolid':'بلد الوليد','Brighton & Hove Albion':'برايتون','West Ham United':'وست هام','Fulham':'فولهام','Wolverhampton Wanderers':'ولفرهامبتون','Everton':'إيفرتون','Crystal Palace':'كريستال بالاس','Brentford':'برينتفورد','Nottingham Forest':'نوتينغهام فورست','Bournemouth':'بورنموث','Leicester City':'ليستر سيتي','Southampton':'ساوثهامبتون','Ipswich Town':'إيبسويتش تاون','Atalanta':'أتالانتا','Bologna':'بولونيا','Fiorentina':'فيورنتينا','Lazio':'لاتسيو','Torino':'تورينو','Udinese':'أودينيزي','Genoa':'جنوى','Como':'كومو','Cagliari':'كالياري','Parma':'بارما','Empoli':'إمبولي','Hellas Verona':'فيرونا','Lecce':'ليتشي','Monza':'مونزا','Venezia':'فينيسيا','RB Leipzig':'لايبزيغ','Bayer Leverkusen':'باير ليفركوزن','VfB Stuttgart':'شتوتغارت','Eintracht Frankfurt':'آينتراخت فرانكفورت','SC Freiburg':'فرايبورغ','VfL Wolfsburg':'فولفسبورغ','Borussia Mönchengladbach':'بوروسيا مونشنغلادباخ','Werder Bremen':'فيردر بريمن','Mainz':'ماينز','TSG Hoffenheim':'هوفنهايم','FC Augsburg':'أوغسبورغ','Union Berlin':'يونيون برلين','Olympique Marseille':'مارسيليا','AS Monaco':'موناكو','Lille':'ليل','Olympique Lyon':'ليون','Nice':'نيس','Lens':'لانس','Rennes':'رين','Strasbourg':'ستراسبورغ','Toulouse':'تولوز','Nantes':'نانت','Ajax':'أياكس','PSV Eindhoven':'آيندهوفن','Feyenoord':'فينورد','AZ Alkmaar':'ألكمار','FC Twente':'تونتي','FC Utrecht':'أوتريخت','Benfica':'بنفيكا','FC Porto':'بورتو','Sporting CP':'سبورتينغ لشبونة','Braga':'براغا','Vitória Guimarães':'فيتوريا غيمارايش','Al-Ahli Saudi':'الأهلي السعودي','Al-Qadsiah':'القادسية','Al-Shabab':'الشباب','Al-Ettifaq':'الاتفاق','Al-Taawoun':'التعاون','Al-Fateh':'الفتح','Al-Raed':'الرائد','Al-Fayha':'الفيحاء','Al-Khaleej':'الخليج','Al-Wehda':'الوحدة','Al-Riyadh':'الرياض','Al-Okhdood':'الأخدود','Damac':'ضمك','Al-Kholood':'الخلود','Al-Orobah':'العروبة'});
 const ar=n=>AR[n]||n;
 let allMatches=[],currentLeague=null;
 const $=id=>document.getElementById(id);
@@ -120,21 +122,52 @@ async function tsdb(lg,ymdStr){
 function renderHome(){
  $('leagueGrid').innerHTML=LEAGUES.map(lg=>'<button class="lcard" data-lg="'+lg.id+'" style="background:'+lg.color+'">'+'<span class="licon">'+lg.icon+'</span>'+lg.name+'<small>ماتشات النهارده وبكرة وبعده • دوس هنا</small></button>').join('');
 }
+async function fetchTeams(lg,upcoming){
+ if(lg.id==='egy')return EGY_TEAMS.map(name=>({name,logo:''}));
+ try{
+  const r=await fetch('https://site.api.espn.com/apis/site/v2/sports/soccer/'+lg.id+'/teams?limit=100');
+  if(r.ok){
+   const j=await r.json();
+   const teams=(((j.sports||[])[0]||{}).leagues||[])[0]?.teams||[];
+   const list=teams.map(x=>x.team).filter(Boolean).map(t=>({name:ar(t.displayName),logo:t.logos&&t.logos[0]?t.logos[0].href:(t.logo||'')}));
+   if(list.length)return list;
+  }
+ }catch(e){}
+ const seen=new Map();
+ for(const m of upcoming){if(!seen.has(m.home))seen.set(m.home,m.hLogo||'');if(!seen.has(m.away))seen.set(m.away,m.aLogo||'')}
+ return [...seen].map(([name,logo])=>({name,logo}));
+}
+function renderLeaguePreview(lg,upcoming,teams){
+ $('leagueNextTitle').textContent=lg.icon+' أقرب مباريات '+lg.name;
+ $('leagueTeamsTitle').textContent='فرق '+lg.name;
+ const tz=TZ[lg.id];
+ const next=upcoming.filter(m=>m.dt.getTime()>Date.now()-3*3600e3).slice(0,10);
+ $('leagueNext').innerHTML=next.length?next.map(m=>'<div class="egyrow"><div>'+(m.hLogo?'<img src="'+m.hLogo+'" alt=""> ':'')+m.home+'</div><div class="egytime">'+fmtDateYMD(cairoYMD(m.dt)).replace(/،.*$/,'')+'<br>'+fmtTime(m.dt)+' 🇪🇬'+(tz&&tz[0]!=='Africa/Cairo'?'<br>'+fmtTime(m.dt,tz[0])+' '+tz[1]:'')+'</div><div>'+(m.aLogo?'<img src="'+m.aLogo+'" alt=""> ':'')+m.away+'</div></div>').join(''):'<div class="empty">مفيش مباريات قريبة ظاهرة دلوقتي ⚽</div>';
+ $('leagueTeams').innerHTML=teams.length?teams.map(t=>'<span class="chip">'+(t.logo?'<img src="'+t.logo+'" alt="">':'')+t.name+'</span>').join(''):'<span class="chip">الفرق هتظهر مع أقرب المباريات</span>';
+}
 async function openLeague(lg){
  currentLeague=lg;
  $('home').hidden=true;$('leagueView').hidden=false;
  window.scrollTo(0,0);
  $('leagueTitle').innerHTML='<div class="lhead" style="background:'+lg.color+'"><span>'+lg.icon+'</span>'+lg.name+'</div>';
+ $('leagueNextTitle').textContent=lg.icon+' أقرب مباريات '+lg.name;
+ $('leagueTeamsTitle').textContent='فرق '+lg.name;
+ $('leagueNext').innerHTML='<div class="empty">جاري تحميل المباريات…</div>';
+ $('leagueTeams').innerHTML='<span class="chip">جاري تحميل الفرق…</span>';
  $('list').innerHTML='<div class="empty">جاري تحميل مباريات '+lg.name+'…</div>';
  const today=cairoYMD();
  const days=[today,addDays(today,1),addDays(today,2)];
- // Fetch a wider window (source dates may be UTC/US) then keep only the 3 Cairo days, deduped.
- const fetchDays=[-1,0,1,2,3].map(n=>addDays(today,n));
+ // Wider window: 3 Cairo days for the daily sections + next 8 days for the nearest-matches preview (like the Egyptian league).
+ const fetchDays=[-1,0,1,2,3,4,5,6,7,8].map(n=>addDays(today,n));
  const res=await Promise.allSettled(fetchDays.map(d=>lg.type==='tsdb'?tsdb(lg,d):espn(lg,d)));
  const seen=new Set();
- allMatches=res.flatMap(r=>r.status==='fulfilled'?r.value:[])
-  .filter(m=>{if(seen.has(m.key))return false;seen.add(m.key);return days.includes(cairoYMD(m.dt))})
+ const upcoming=res.flatMap(r=>r.status==='fulfilled'?r.value:[])
+  .filter(m=>{if(seen.has(m.key))return false;seen.add(m.key);return true})
   .sort((a,b)=>a.dt-b.dt);
+ allMatches=upcoming.filter(m=>days.includes(cairoYMD(m.dt)));
+ const teams=await fetchTeams(lg,upcoming);
+ if(currentLeague!==lg)return;
+ renderLeaguePreview(lg,upcoming,teams);
  renderLeague(days);scheduleReminders();
 }
 function dualTime(m){
