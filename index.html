@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#063d2a">
+<title>دوريات المشكاة – مواعيد المباريات</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:radial-gradient(1200px 600px at 50% -10%,#0b6b45,#063d2a 55%,#04291c);color:#fff;min-height:100vh}
+.wrap{max-width:860px;margin:auto;padding:14px 12px 40px}
+header{text-align:center;padding:18px 10px 8px}
+.logo{font-size:52px}.title{font-size:34px;font-weight:900;color:#ffd76a;text-shadow:0 2px 0 #7a5200}
+.sub{opacity:.92;font-weight:700}.ver{font-size:12px;opacity:.75;margin-top:4px}
+.card{background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.05));border:1px solid rgba(255,215,106,.45);border-radius:22px;padding:14px;margin:12px 0;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+button{font:inherit;font-weight:800;border:0;border-radius:999px;padding:10px 16px;background:linear-gradient(#fff,#d9f5e6);color:#063d2a;box-shadow:0 4px 0 #0a5c3c,0 8px 14px rgba(0,0,0,.3);cursor:pointer}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 #0a5c3c}
+button.on{background:linear-gradient(#ffe89a,#f5b921);color:#4a3200;box-shadow:0 4px 0 #8a5f00,0 8px 14px rgba(0,0,0,.3)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center}
+input,select{font:inherit;font-weight:700;border-radius:14px;border:2px solid #ffd76a;padding:10px;background:#fff;color:#063d2a}
+.datebig{text-align:center;font-size:22px;font-weight:900;color:#ffd76a;margin:8px}
+.league{margin:16px 0}.lhead{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:900;padding:12px 14px;border-radius:18px;color:#fff;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+.match{background:#fff;color:#123;border-radius:18px;padding:14px;margin:10px 0;box-shadow:0 8px 18px rgba(0,0,0,.28)}
+.teams{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;text-align:center}
+.team{font-weight:900;font-size:18px}.team img{width:44px;height:44px;object-fit:contain;display:block;margin:0 auto 4px}
+.mid{text-align:center;min-width:92px}.time{font-size:24px;font-weight:900;color:#0a6b45}.score{font-size:28px;font-weight:900}
+.status{font-size:13px;font-weight:800;color:#666}.live{color:#d00;animation:pulse 1s infinite}@keyframes pulse{50%{opacity:.45}}
+.meta{text-align:center;color:#555;font-size:13px;margin-top:8px;font-weight:700}
+.actions{display:flex;gap:8px;justify-content:center;margin-top:10px;flex-wrap:wrap}
+.actions button{padding:8px 14px;font-size:14px}
+.empty{text-align:center;padding:26px;font-weight:800;font-size:18px}
+.note{font-size:14px;line-height:1.9;font-weight:700}
+footer{text-align:center;opacity:.85;font-weight:700;margin-top:22px;line-height:1.9}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="logo">⚽</div>
+<div class="title">دوريات المشكاة</div>
+<div class="sub">مواعيد المباريات بالضبط بتوقيت القاهرة</div>
+<div class="ver">الإصدار 1</div>
+</header>
+<div class="card">
+<div class="row">
+<button id="prev">▶ اليوم اللي فات</button>
+<button id="today" class="on">النهارده</button>
+<button id="next">اليوم اللي جاي ◀</button>
+<input type="date" id="date">
+</div>
+<div class="datebig" id="datebig"></div>
+<div class="row" id="filters">
+<button data-f="all" class="on">كل الدوريات</button>
+<button data-f="arab">العربية وأفريقيا</button>
+<button data-f="europe">أوروبا</button>
+<button data-f="live">المباشر دلوقتي</button>
+</div>
+<div class="row" style="margin-top:10px">
+<input id="search" placeholder="دوّر على فريق… مثال: الأهلي أو ريال" style="flex:1;min-width:220px">
+<button id="refresh">🔄 تحديث</button>
+</div>
+</div>
+<div class="card note">
+🔔 <b>التنبيه قبل المباراة:</b> دوس «نبّهني» تحت أي مباراة واختار قبلها بكام دقيقة.
+التنبيه بيوصلك والبرنامج مفتوح، ولو عايز تنبيه والتليفون مقفول دوس «📅 للتقويم» وحط المباراة في تقويم تليفونك.
+<div class="row" style="margin-top:10px">
+<label>نبّهني قبل المباراة بـ
+<select id="remindMin"><option>15</option><option selected>30</option><option>60</option><option>120</option></select> دقيقة</label>
+<button id="allowNotif">تفعيل التنبيهات</button>
+</div>
+<div id="remindList" style="margin-top:8px"></div>
+</div>
+<div id="list"><div class="empty">جاري تحميل المباريات…</div></div>
+<footer>المشكاة – الأستاذ ناجي البسيوني<br>المواعيد من مصادر رياضية عالمية وبتتحدث تلقائيًا، وكلها بتوقيت القاهرة.</footer>
+</div>
+<script>
+const LEAGUES=[
+ {id:'egy',name:'الدوري المصري الممتاز',icon:'🇪🇬',group:'arab',color:'linear-gradient(90deg,#b3001b,#e63946)',type:'tsdb',tsdb:4829},
+ {id:'caf.champions',name:'دوري أبطال أفريقيا',icon:'🏆',group:'arab',color:'linear-gradient(90deg,#8a5f00,#f5b921)',type:'espn'},
+ {id:'caf.confed',name:'كأس الكونفدرالية الأفريقية',icon:'🏆',group:'arab',color:'linear-gradient(90deg,#6d4c00,#c98a12)',type:'espn'},
+ {id:'ksa.1',name:'الدوري السعودي',icon:'🇸🇦',group:'arab',color:'linear-gradient(90deg,#006c35,#00a651)',type:'espn'},
+ {id:'eng.1',name:'الدوري الإنجليزي',icon:'⚽',group:'europe',color:'linear-gradient(90deg,#3d195b,#7b2d8b)',type:'espn'},
+ {id:'esp.1',name:'الدوري الإسباني',icon:'🇪🇸',group:'europe',color:'linear-gradient(90deg,#aa151b,#f1bf00)',type:'espn'},
+ {id:'ita.1',name:'الدوري الإيطالي',icon:'🇮🇹',group:'europe',color:'linear-gradient(90deg,#0057a8,#00a3e0)',type:'espn'},
+ {id:'ger.1',name:'الدوري الألماني',icon:'🇩🇪',group:'europe',color:'linear-gradient(90deg,#222,#d20515)',type:'espn'},
+ {id:'fra.1',name:'الدوري الفرنسي',icon:'🇫🇷',group:'europe',color:'linear-gradient(90deg,#091c3e,#0055a4)',type:'espn'},
+ {id:'ned.1',name:'الدوري الهولندي',icon:'🇳🇱',group:'europe',color:'linear-gradient(90deg,#ae1c28,#ff7f00)',type:'espn'},
+ {id:'por.1',name:'الدوري البرتغالي',icon:'🇵🇹',group:'europe',color:'linear-gradient(90deg,#046a38,#da291c)',type:'espn'},
+ {id:'uefa.champions',name:'دوري أبطال أوروبا',icon:'⭐',group:'europe',color:'linear-gradient(90deg,#0a1e5e,#2456c8)',type:'espn'},
+ {id:'uefa.europa',name:'الدوري الأوروبي',icon:'🟠',group:'europe',color:'linear-gradient(90deg,#7a2d00,#f76707)',type:'espn'},
+ {id:'uefa.europa.conf',name:'دوري المؤتمر الأوروبي',icon:'🟢',group:'europe',color:'linear-gradient(90deg,#004d40,#00a651)',type:'espn'}
+];
+const AR={'Al Ahly':'الأهلي','Zamalek':'الزمالك','Pyramids':'بيراميدز','Al-Mokawloon al-Arab':'المقاولون العرب','ZED':'زد','Smouha':'سموحة','Al Masry':'المصري','Al-Masry':'المصري','Ismaily':'الإسماعيلي','Al Ittihad Alexandria':'الاتحاد السكندري','Ceramica Cleopatra':'سيراميكا كليوباترا','National Bank of Egypt':'البنك الأهلي','Modern Sport':'مودرن سبورت','Pharco':'فاركو','ENPPI':'إنبي','El Gouna':'الجونة','Talaea El Gaish':'طلائع الجيش','Haras El Hodoud':'حرس الحدود','Ghazl El Mahalla':'غزل المحلة','Petrojet':'بتروجيت','Wadi Degla':'وادي دجلة','Kahraba Ismailia':'كهرباء الإسماعيلية','Real Madrid':'ريال مدريد','Barcelona':'برشلونة','Atlético Madrid':'أتلتيكو مدريد','Manchester City':'مانشستر سيتي','Manchester United':'مانشستر يونايتد','Liverpool':'ليفربول','Arsenal':'أرسنال','Chelsea':'تشيلسي','Tottenham Hotspur':'توتنهام','Newcastle United':'نيوكاسل','Aston Villa':'أستون فيلا','Bayern Munich':'بايرن ميونيخ','Borussia Dortmund':'بوروسيا دورتموند','Paris Saint-Germain':'باريس سان جيرمان','Inter Milan':'إنتر ميلان','AC Milan':'ميلان','Juventus':'يوفنتوس','Napoli':'نابولي','Roma':'روما','Al-Hilal':'الهلال','Al-Nassr':'النصر','Al-Ittihad':'الاتحاد','Esperance':'الترجي','Wydad Casablanca':'الوداد','Raja Casablanca':'الرجاء','Mamelodi Sundowns':'صن داونز','Orlando Pirates':'أورلاندو بايرتس'};
+const ar=n=>AR[n]||n;
+let cur=new Date();cur.setHours(12,0,0,0);
+let filter='all',allMatches=[];
+const $=id=>document.getElementById(id);
+const iso=d=>d.toISOString().slice(0,10);
+const ymd=d=>iso(d).replaceAll('-','');
+const fmtDate=d=>new Intl.DateTimeFormat('ar-EG',{timeZone:'Africa/Cairo',weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(d);
+const fmtTime=dt=>new Intl.DateTimeFormat('ar-EG',{timeZone:'Africa/Cairo',hour:'numeric',minute:'2-digit',hour12:true}).format(dt);
+async function espn(lg,d){
+ const r=await fetch('https://site.api.espn.com/apis/site/v2/sports/soccer/'+lg.id+'/scoreboard?dates='+ymd(d)+'&limit=100');
+ if(!r.ok)return[];
+ const j=await r.json();
+ return (j.events||[]).map(e=>{
+  const c=e.competitions[0],home=c.competitors.find(x=>x.homeAway==='home')||c.competitors[0],away=c.competitors.find(x=>x.homeAway==='away')||c.competitors[1],st=e.status.type;
+  return{key:lg.id+e.id,league:lg,dt:new Date(e.date),home:ar(home.team.displayName),away:ar(away.team.displayName),hLogo:home.team.logo,aLogo:away.team.logo,hs:home.score,as:away.score,state:st.state,detail:st.shortDetail||st.detail||'',venue:(c.venue&&c.venue.fullName)||''};
+ });
+}
+async function tsdb(lg,d){
+ const r=await fetch('https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d='+iso(d)+'&l='+lg.tsdb);
+ if(!r.ok)return[];
+ const j=await r.json();
+ return (j.events||[]).map(e=>{
+  const dt=new Date((e.strTimestamp||e.dateEvent+'T'+(e.strTime||'00:00:00'))+'Z');
+  const done=['FT','AET','PEN'].includes(e.strStatus);
+  const live=!done&&e.intHomeScore!=null&&dt<new Date();
+  return{key:'egy'+e.idEvent,league:lg,dt,home:ar(e.strHomeTeam),away:ar(e.strAwayTeam),hLogo:e.strHomeTeamBadge,aLogo:e.strAwayTeamBadge,hs:e.intHomeScore,as:e.intAwayScore,state:done?'post':(live?'in':'pre'),detail:done?'انتهت':(live?'مباشر الآن':'لم تبدأ'),venue:e.strVenue||''};
+ });
+}
+async function load(){
+ $('date').value=iso(cur);$('datebig').textContent=fmtDate(cur);
+ $('list').innerHTML='<div class="empty">جاري تحميل المباريات…</div>';
+ const res=await Promise.allSettled(LEAGUES.map(lg=>lg.type==='tsdb'?tsdb(lg,cur):espn(lg,cur)));
+ allMatches=res.flatMap(r=>r.status==='fulfilled'?r.value:[]).sort((a,b)=>a.dt-b.dt);
+ render();scheduleReminders();
+}
+function render(){
+ const q=$('search').value.trim();
+ const ms=allMatches.filter(m=>(filter==='all'||m.league.group===filter||(filter==='live'&&m.state==='in'))&&(!q||m.home.includes(q)||m.away.includes(q)));
+ if(!ms.length){$('list').innerHTML='<div class="empty">مفيش مباريات في اليوم ده في الدوريات دي ⚽<br>جرّب يوم تاني من الأزرار اللي فوق.</div>';return}
+ let html='';
+ for(const lg of LEAGUES){
+  const g=ms.filter(m=>m.league.id===lg.id);if(!g.length)continue;
+  html+='<section class="league"><div class="lhead" style="background:'+lg.color+'"><span>'+lg.icon+'</span>'+lg.name+'<span style="margin-inline-start:auto;font-size:14px">'+g.length+' مباراة</span></div>';
+  for(const m of g){
+   const mid=m.state==='pre'
+    ?'<div class="time">'+fmtTime(m.dt)+'</div><div class="status">بتوقيت القاهرة</div>'
+    :'<div class="score">'+(m.hs==null?'-':m.hs)+' - '+(m.as==null?'-':m.as)+'</div><div class="status '+(m.state==='in'?'live':'')+'">'+(m.state==='in'?'🔴 مباشر الآن • ':'')+m.detail+'</div><div class="status">بدأت '+fmtTime(m.dt)+'</div>';
+   html+='<div class="match"><div class="teams"><div class="team">'+(m.hLogo?'<img src="'+m.hLogo+'" alt="">':'')+m.home+'</div><div class="mid">'+mid+'</div><div class="team">'+(m.aLogo?'<img src="'+m.aLogo+'" alt="">':'')+m.away+'</div></div>'
+    +(m.venue?'<div class="meta">🏟️ '+m.venue+'</div>':'')
+    +'<div class="actions"><button onclick="remind(\''+m.key+'\')">🔔 نبّهني قبلها</button><button onclick="toCalendar(\''+m.key+'\')">📅 للتقويم</button></div></div>';
+  }
+  html+='</section>';
+ }
+ $('list').innerHTML=html;
+}
+function getReminders(){try{return JSON.parse(localStorage.getItem('mishkatReminders')||'[]')}catch(e){return[]}}
+function setReminders(r){localStorage.setItem('mishkatReminders',JSON.stringify(r));showReminders()}
+function showReminders(){
+ const r=getReminders().filter(x=>x.at>Date.now()-3600e3);
+ $('remindList').innerHTML=r.length?('⏰ تنبيهاتك الجاية: '+r.map(x=>x.title+' ('+fmtTime(new Date(x.at))+')').join(' • ')):'';
+}
+window.remind=key=>{
+ const m=allMatches.find(x=>x.key===key);if(!m)return;
+ const mins=+$('remindMin').value,at=m.dt.getTime()-mins*60e3;
+ if(at<=Date.now()){alert('المباراة قربت أو بدأت خلاص');return}
+ const r=getReminders().filter(x=>x.key!==key);
+ r.push({key,at,title:m.home+' × '+m.away,mins,matchAt:m.dt.getTime()});
+ setReminders(r);scheduleReminders();
+ alert('تمام، هنبّهك قبل مباراة '+m.home+' × '+m.away+' بـ '+mins+' دقيقة إن شاء الله');
+};
+let timers=[];
+function scheduleReminders(){
+ timers.forEach(clearTimeout);timers=[];
+ for(const r of getReminders()){
+  const delay=r.at-Date.now();
+  if(delay>0&&delay<2147483647)timers.push(setTimeout(()=>{
+   const body='مباراة '+r.title+' هتبدأ بعد '+r.mins+' دقيقة ('+fmtTime(new Date(r.matchAt))+' بتوقيت القاهرة)';
+   if('Notification' in window&&Notification.permission==='granted')new Notification('⚽ دوريات المشكاة',{body,icon:'icons/icon-192.png'});
+   else alert('⚽ '+body);
+  },delay));
+ }
+ showReminders();
+}
+window.toCalendar=key=>{
+ const m=allMatches.find(x=>x.key===key);if(!m)return;
+ const mins=+$('remindMin').value;
+ const f=d=>d.toISOString().replace(/[-:]/g,'').split('.')[0]+'Z';
+ const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Mishkat Leagues//AR','BEGIN:VEVENT','UID:'+m.key+'@mishkat-leagues','DTSTAMP:'+f(new Date()),'DTSTART:'+f(m.dt),'DTEND:'+f(new Date(m.dt.getTime()+2*3600e3)),'SUMMARY:⚽ '+m.home+' × '+m.away+' – '+m.league.name,'DESCRIPTION:موعد المباراة بتوقيت القاهرة '+fmtTime(m.dt),'BEGIN:VALARM','TRIGGER:-PT'+mins+'M','ACTION:DISPLAY','DESCRIPTION:المباراة هتبدأ بعد '+mins+' دقيقة','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));
+ a.download='mishkat-match.ics';a.click();
+};
+$('allowNotif').onclick=async()=>{
+ if(!('Notification' in window)){alert('المتصفح ده مش بيدعم التنبيهات، استخدم زرار التقويم');return}
+ const p=await Notification.requestPermission();
+ alert(p==='granted'?'تمام، التنبيهات اتفعّلت':'لسه التنبيهات مش مفعّلة، دوس سماح لما تظهر');
+};
+$('prev').onclick=()=>{cur.setDate(cur.getDate()-1);load()};
+$('next').onclick=()=>{cur.setDate(cur.getDate()+1);load()};
+$('today').onclick=()=>{cur=new Date();cur.setHours(12,0,0,0);load()};
+$('date').onchange=e=>{if(e.target.value){cur=new Date(e.target.value+'T12:00:00');load()}};
+$('refresh').onclick=load;
+$('search').oninput=render;
+$('filters').onclick=e=>{
+ const b=e.target.closest('button');if(!b)return;
+ filter=b.dataset.f;
+ [...$('filters').children].forEach(x=>x.classList.toggle('on',x===b));
+ render();
+};
+load();
+setInterval(()=>{if(iso(cur)===iso(new Date()))load()},60000);
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
