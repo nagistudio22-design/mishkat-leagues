@@ -11,7 +11,7 @@
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:radial-gradient(1200px 600px at 50% -10%,#0b6b45,#063d2a 55%,#04291c);color:#fff;min-height:100vh}
 .wrap{max-width:860px;margin:auto;padding:14px 12px 40px}
 header{text-align:center;padding:18px 10px 8px}
-.logo{font-size:52px}.title{font-size:34px;font-weight:900;color:#ffd76a;text-shadow:0 2px 0 #7a5200}
+.logo{font-size:30px;width:54px;height:54px;line-height:54px;margin:0 auto 6px;background:linear-gradient(#fff,#d9f5e6);border-radius:50%;box-shadow:0 5px 0 #0a5c3c,0 10px 18px rgba(0,0,0,.35),inset 0 2px 3px #fff}.title{font-size:30px;font-weight:900;color:#ffd76a;text-shadow:0 2px 0 #7a5200}
 .sub{opacity:.92;font-weight:700}.ver{font-size:12px;opacity:.75;margin-top:4px}
 .card{background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.05));border:1px solid rgba(255,215,106,.45);border-radius:22px;padding:14px;margin:12px 0;box-shadow:0 10px 24px rgba(0,0,0,.35)}
 button{font:inherit;font-weight:800;border:0;border-radius:999px;padding:10px 16px;background:linear-gradient(#fff,#d9f5e6);color:#063d2a;box-shadow:0 4px 0 #0a5c3c,0 8px 14px rgba(0,0,0,.3);cursor:pointer}
@@ -23,7 +23,7 @@ input,select{font:inherit;font-weight:700;border-radius:14px;border:2px solid #f
 .league{margin:16px 0}.lhead{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:900;padding:12px 14px;border-radius:18px;color:#fff;box-shadow:0 6px 16px rgba(0,0,0,.35)}
 .match{background:#fff;color:#123;border-radius:18px;padding:14px;margin:10px 0;box-shadow:0 8px 18px rgba(0,0,0,.28)}
 .teams{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;text-align:center}
-.team{font-weight:900;font-size:18px}.team img{width:44px;height:44px;object-fit:contain;display:block;margin:0 auto 4px}
+.team{font-weight:900;font-size:16px}.team img{width:32px;height:32px;object-fit:contain;display:block;margin:0 auto 5px;background:#fff;border-radius:50%;padding:3px;box-shadow:0 3px 0 #cfd8d3,0 6px 10px rgba(0,0,0,.22),inset 0 1px 2px #fff}
 .mid{text-align:center;min-width:92px}.time{font-size:24px;font-weight:900;color:#0a6b45}.score{font-size:28px;font-weight:900}
 .status{font-size:13px;font-weight:800;color:#666}.live{color:#d00;animation:pulse 1s infinite}@keyframes pulse{50%{opacity:.45}}
 .meta{text-align:center;color:#555;font-size:13px;margin-top:8px;font-weight:700}
@@ -31,9 +31,9 @@ input,select{font:inherit;font-weight:700;border-radius:14px;border:2px solid #f
 .actions button{padding:8px 14px;font-size:14px}
 .empty{text-align:center;padding:26px;font-weight:800;font-size:18px}
 .note{font-size:14px;line-height:1.9;font-weight:700}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin:14px 0}
-.lcard{border:0;text-align:right;color:#fff;border-radius:20px;padding:20px 16px;font-size:21px;font-weight:900;box-shadow:0 8px 0 rgba(0,0,0,.35),0 14px 22px rgba(0,0,0,.35);cursor:pointer;width:100%}
-.lcard small{display:block;font-size:14px;font-weight:700;opacity:.92;margin-top:6px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0}@media(max-width:380px){.grid{grid-template-columns:1fr 1fr}}
+.lcard{border:0;text-align:right;color:#fff;border-radius:18px;padding:13px 12px;font-size:17px;font-weight:900;box-shadow:0 6px 0 rgba(0,0,0,.4),0 12px 18px rgba(0,0,0,.35),inset 0 2px 3px rgba(255,255,255,.45);cursor:pointer;width:100%}
+.lcard small{display:block;font-size:12px;font-weight:700;opacity:.92;margin-top:5px}.licon{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;font-size:17px;background:rgba(255,255,255,.92);border-radius:50%;box-shadow:0 3px 0 rgba(0,0,0,.35),inset 0 1px 2px #fff;vertical-align:middle;margin-left:5px}.chips{display:flex;flex-wrap:wrap;gap:7px;justify-content:center}.chip{background:linear-gradient(#fff,#e6f7ec);color:#063d2a;font-weight:900;font-size:13px;padding:7px 11px;border-radius:999px;box-shadow:0 3px 0 #0a5c3c,0 6px 10px rgba(0,0,0,.25)}.egyrow{display:grid;grid-template-columns:1fr auto 1fr;gap:6px;align-items:center;background:#fff;color:#123;border-radius:15px;padding:10px;margin:8px 0;box-shadow:0 4px 0 #cfd8d3,0 8px 14px rgba(0,0,0,.22);font-weight:900;font-size:14px;text-align:center}.egyrow img{width:26px;height:26px;object-fit:contain;vertical-align:middle;background:#fff;border-radius:50%;box-shadow:0 2px 0 #cfd8d3}.egytime{color:#0a6b45;font-size:13px;white-space:nowrap}
 .lcard:active{transform:translateY(4px)}
 .dayhead{text-align:center;font-size:23px;font-weight:900;color:#063d2a;background:linear-gradient(#ffe89a,#f5b921);border-radius:16px;padding:10px;margin:20px 0 4px;box-shadow:0 5px 0 #8a5f00}
 .back{font-size:17px}
@@ -47,10 +47,11 @@ footer{text-align:center;opacity:.85;font-weight:700;margin-top:22px;line-height
 <div class="logo">⚽</div>
 <div class="title">دوريات المشكاة</div>
 <div class="sub">كل دوري لوحده • المواعيد بتوقيت مصر وجنبها توقيت دولة الدوري</div>
-<div class="ver">الإصدار 2</div>
+<div class="ver">الإصدار 3</div>
 </header>
 <div id="home">
 <div class="datebig">دوس على الدوري اللي عايزه 👇</div>
+<div class="card"><div class="datebig">🇪🇬 أقرب مباريات الدوري المصري</div><div id="egyNext"><div class="empty">جاري تحميل المباريات…</div></div><div class="datebig" style="font-size:18px">فرق الدوري المصري</div><div class="chips" id="egyTeams"></div></div>
 <div class="grid" id="leagueGrid"></div>
 </div>
 <div id="leagueView" hidden>
@@ -117,7 +118,7 @@ async function tsdb(lg,ymdStr){
  });
 }
 function renderHome(){
- $('leagueGrid').innerHTML=LEAGUES.map(lg=>'<button class="lcard" data-lg="'+lg.id+'" style="background:'+lg.color+'">'+lg.icon+' '+lg.name+'<small>ماتشات النهارده وبكرة وبعده • دوس هنا</small></button>').join('');
+ $('leagueGrid').innerHTML=LEAGUES.map(lg=>'<button class="lcard" data-lg="'+lg.id+'" style="background:'+lg.color+'">'+'<span class="licon">'+lg.icon+'</span>'+lg.name+'<small>ماتشات النهارده وبكرة وبعده • دوس هنا</small></button>').join('');
 }
 async function openLeague(lg){
  currentLeague=lg;
@@ -209,7 +210,20 @@ $('leagueGrid').onclick=e=>{
 };
 $('backBtn').onclick=()=>{currentLeague=null;$('leagueView').hidden=true;$('home').hidden=false;window.scrollTo(0,0)};
 $('refresh').onclick=()=>{if(currentLeague)openLeague(currentLeague)};
-renderHome();scheduleReminders();
+
+const EGY_TEAMS=['الأهلي','الزمالك','بيراميدز','المصري','سموحة','الإسماعيلي','الاتحاد السكندري','سيراميكا كليوباترا','البنك الأهلي','مودرن سبورت','فاركو','إنبي','الجونة','طلائع الجيش','حرس الحدود','غزل المحلة','بتروجيت','وادي دجلة','زد','المقاولون العرب','كهرباء الإسماعيلية'];
+async function loadEgyptPreview(){
+ $('egyTeams').innerHTML=EGY_TEAMS.map(t=>'<span class="chip">'+t+'</span>').join('');
+ try{
+  const lg=LEAGUES[0],today=cairoYMD();
+  const days=[0,1,2,3,4,5,6,7].map(n=>addDays(today,n));
+  const res=await Promise.allSettled(days.map(d=>tsdb(lg,d)));
+  const seen=new Set();
+  const ms=res.flatMap(r=>r.status==='fulfilled'?r.value:[]).filter(m=>{if(seen.has(m.key))return false;seen.add(m.key);return m.dt.getTime()>Date.now()-3*3600e3}).sort((a,b)=>a.dt-b.dt).slice(0,10);
+  $('egyNext').innerHTML=ms.length?ms.map(m=>'<div class="egyrow"><div>'+(m.hLogo?'<img src="'+m.hLogo+'" alt=""> ':'')+m.home+'</div><div class="egytime">'+fmtDateYMD(cairoYMD(m.dt)).replace(/،.*$/,'')+'<br>'+fmtTime(m.dt)+' 🇪🇬</div><div>'+(m.aLogo?'<img src="'+m.aLogo+'" alt=""> ':'')+m.away+'</div></div>').join(''):'<div class="empty">مفيش مباريات قريبة ظاهرة دلوقتي ⚽</div>';
+ }catch(e){$('egyNext').innerHTML='<div class="empty">تعذر تحميل المباريات دلوقتي، دوس على الدوري المصري تحت</div>'}
+}
+renderHome();loadEgyptPreview();scheduleReminders();
 setInterval(()=>{if(currentLeague)openLeague(currentLeague)},5*60000);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 </script>
