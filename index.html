@@ -47,7 +47,7 @@ footer{text-align:center;opacity:.85;font-weight:700;margin-top:22px;line-height
 <div class="logo">⚽</div>
 <div class="title">دوريات المشكاة</div>
 <div class="sub">كل دوري لوحده • المواعيد بتوقيت مصر وجنبها توقيت دولة الدوري</div>
-<div class="ver">الإصدار 4</div>
+<div class="ver">الإصدار 5</div>
 </header>
 <div id="home">
 <div class="datebig">دوس على الدوري اللي عايزه 👇</div>
@@ -75,6 +75,7 @@ footer{text-align:center;opacity:.85;font-weight:700;margin-top:22px;line-height
 <script>
 const LEAGUES=[
  {id:'egy',name:'الدوري المصري الممتاز',icon:'🇪🇬',group:'arab',color:'linear-gradient(90deg,#b3001b,#e63946)',type:'tsdb',tsdb:4829},
+ {id:'egy.cup',name:'كأس مصر',icon:'🏆',group:'arab',color:'linear-gradient(90deg,#063d2a,#c98a12)',type:'cup'},
  {id:'caf.champions',name:'دوري أبطال أفريقيا',icon:'🏆',group:'arab',color:'linear-gradient(90deg,#8a5f00,#f5b921)',type:'espn'},
  {id:'caf.confed',name:'كأس الكونفدرالية الأفريقية',icon:'🏆',group:'arab',color:'linear-gradient(90deg,#6d4c00,#c98a12)',type:'espn'},
  {id:'ksa.1',name:'الدوري السعودي',icon:'🇸🇦',group:'arab',color:'linear-gradient(90deg,#006c35,#00a651)',type:'espn'},
@@ -89,9 +90,9 @@ const LEAGUES=[
  {id:'uefa.europa',name:'الدوري الأوروبي',icon:'🟠',group:'europe',color:'linear-gradient(90deg,#7a2d00,#f76707)',type:'espn'},
  {id:'uefa.europa.conf',name:'دوري المؤتمر الأوروبي',icon:'🟢',group:'europe',color:'linear-gradient(90deg,#004d40,#00a651)',type:'espn'}
 ];
-const TZ={'egy':['Africa/Cairo','توقيت مصر'],'caf.champions':null,'caf.confed':null,'ksa.1':['Asia/Riyadh','توقيت السعودية'],'eng.1':['Europe/London','توقيت إنجلترا'],'esp.1':['Europe/Madrid','توقيت إسبانيا'],'ita.1':['Europe/Rome','توقيت إيطاليا'],'ger.1':['Europe/Berlin','توقيت ألمانيا'],'fra.1':['Europe/Paris','توقيت فرنسا'],'ned.1':['Europe/Amsterdam','توقيت هولندا'],'por.1':['Europe/Lisbon','توقيت البرتغال'],'uefa.champions':['Europe/Paris','توقيت أوروبا الوسطى'],'uefa.europa':['Europe/Paris','توقيت أوروبا الوسطى'],'uefa.europa.conf':['Europe/Paris','توقيت أوروبا الوسطى']};
+const TZ={'egy':['Africa/Cairo','توقيت مصر'],'egy.cup':['Africa/Cairo','توقيت مصر'],'caf.champions':null,'caf.confed':null,'ksa.1':['Asia/Riyadh','توقيت السعودية'],'eng.1':['Europe/London','توقيت إنجلترا'],'esp.1':['Europe/Madrid','توقيت إسبانيا'],'ita.1':['Europe/Rome','توقيت إيطاليا'],'ger.1':['Europe/Berlin','توقيت ألمانيا'],'fra.1':['Europe/Paris','توقيت فرنسا'],'ned.1':['Europe/Amsterdam','توقيت هولندا'],'por.1':['Europe/Lisbon','توقيت البرتغال'],'uefa.champions':['Europe/Paris','توقيت أوروبا الوسطى'],'uefa.europa':['Europe/Paris','توقيت أوروبا الوسطى'],'uefa.europa.conf':['Europe/Paris','توقيت أوروبا الوسطى']};
 const AR={'Al Ahly':'الأهلي','Zamalek':'الزمالك','Pyramids':'بيراميدز','Al-Mokawloon al-Arab':'المقاولون العرب','ZED':'زد','Smouha':'سموحة','Al Masry':'المصري','Al-Masry':'المصري','Ismaily':'الإسماعيلي','Al Ittihad Alexandria':'الاتحاد السكندري','Ceramica Cleopatra':'سيراميكا كليوباترا','National Bank of Egypt':'البنك الأهلي','Modern Sport':'مودرن سبورت','Pharco':'فاركو','ENPPI':'إنبي','El Gouna':'الجونة','Talaea El Gaish':'طلائع الجيش','Haras El Hodoud':'حرس الحدود','Ghazl El Mahalla':'غزل المحلة','Petrojet':'بتروجيت','Wadi Degla':'وادي دجلة','Kahraba Ismailia':'كهرباء الإسماعيلية','Real Madrid':'ريال مدريد','Barcelona':'برشلونة','Atlético Madrid':'أتلتيكو مدريد','Manchester City':'مانشستر سيتي','Manchester United':'مانشستر يونايتد','Liverpool':'ليفربول','Arsenal':'أرسنال','Chelsea':'تشيلسي','Tottenham Hotspur':'توتنهام','Newcastle United':'نيوكاسل','Aston Villa':'أستون فيلا','Bayern Munich':'بايرن ميونيخ','Borussia Dortmund':'بوروسيا دورتموند','Paris Saint-Germain':'باريس سان جيرمان','Inter Milan':'إنتر ميلان','AC Milan':'ميلان','Juventus':'يوفنتوس','Napoli':'نابولي','Roma':'روما','Al-Hilal':'الهلال','Al-Nassr':'النصر','Al-Ittihad':'الاتحاد','Esperance':'الترجي','Wydad Casablanca':'الوداد','Raja Casablanca':'الرجاء','Mamelodi Sundowns':'صن داونز','Orlando Pirates':'أورلاندو بايرتس'};
-Object.assign(AR,{'Real Betis':'ريال بيتيس','Real Sociedad':'ريال سوسيداد','Villarreal':'فياريال','Sevilla':'إشبيلية','Valencia':'فالنسيا','Athletic Club':'أتلتيك بلباو','Girona':'جيرونا','Osasuna':'أوساسونا','Celta Vigo':'سيلتا فيغو','RCD Mallorca':'مايوركا','Getafe':'خيتافي','Rayo Vallecano':'رايو فايكانو','Espanyol':'إسبانيول','Deportivo Alavés':'ألافيس','Las Palmas':'لاس بالماس','Leganés':'ليغانيس','Real Valladolid':'بلد الوليد','Brighton & Hove Albion':'برايتون','West Ham United':'وست هام','Fulham':'فولهام','Wolverhampton Wanderers':'ولفرهامبتون','Everton':'إيفرتون','Crystal Palace':'كريستال بالاس','Brentford':'برينتفورد','Nottingham Forest':'نوتينغهام فورست','Bournemouth':'بورنموث','Leicester City':'ليستر سيتي','Southampton':'ساوثهامبتون','Ipswich Town':'إيبسويتش تاون','Atalanta':'أتالانتا','Bologna':'بولونيا','Fiorentina':'فيورنتينا','Lazio':'لاتسيو','Torino':'تورينو','Udinese':'أودينيزي','Genoa':'جنوى','Como':'كومو','Cagliari':'كالياري','Parma':'بارما','Empoli':'إمبولي','Hellas Verona':'فيرونا','Lecce':'ليتشي','Monza':'مونزا','Venezia':'فينيسيا','RB Leipzig':'لايبزيغ','Bayer Leverkusen':'باير ليفركوزن','VfB Stuttgart':'شتوتغارت','Eintracht Frankfurt':'آينتراخت فرانكفورت','SC Freiburg':'فرايبورغ','VfL Wolfsburg':'فولفسبورغ','Borussia Mönchengladbach':'بوروسيا مونشنغلادباخ','Werder Bremen':'فيردر بريمن','Mainz':'ماينز','TSG Hoffenheim':'هوفنهايم','FC Augsburg':'أوغسبورغ','Union Berlin':'يونيون برلين','Olympique Marseille':'مارسيليا','AS Monaco':'موناكو','Lille':'ليل','Olympique Lyon':'ليون','Nice':'نيس','Lens':'لانس','Rennes':'رين','Strasbourg':'ستراسبورغ','Toulouse':'تولوز','Nantes':'نانت','Ajax':'أياكس','PSV Eindhoven':'آيندهوفن','Feyenoord':'فينورد','AZ Alkmaar':'ألكمار','FC Twente':'تونتي','FC Utrecht':'أوتريخت','Benfica':'بنفيكا','FC Porto':'بورتو','Sporting CP':'سبورتينغ لشبونة','Braga':'براغا','Vitória Guimarães':'فيتوريا غيمارايش','Al-Ahli Saudi':'الأهلي السعودي','Al-Qadsiah':'القادسية','Al-Shabab':'الشباب','Al-Ettifaq':'الاتفاق','Al-Taawoun':'التعاون','Al-Fateh':'الفتح','Al-Raed':'الرائد','Al-Fayha':'الفيحاء','Al-Khaleej':'الخليج','Al-Wehda':'الوحدة','Al-Riyadh':'الرياض','Al-Okhdood':'الأخدود','Damac':'ضمك','Al-Kholood':'الخلود','Al-Orobah':'العروبة'});
+Object.assign(AR,{'Montakhab Suez Petrojet':'منتخب السويس بتروجت','Suez Petrojet':'منتخب السويس بتروجت','El Ahly SC':'الأهلي','Al Ahly SC':'الأهلي','Zamalek SC':'الزمالك','Pyramids FC':'بيراميدز','El Masry SC':'المصري','El Gouna SC':'الجونة','El Mokawloon El Arab SC':'المقاولون العرب','El Qanah SC':'القناة','ZED FC':'زد','Smouha SC':'سموحة','Kahrabaa Ismailia FC':'كهرباء الإسماعيلية','Ceramica Cleopatra Club':'سيراميكا كليوباترا','National Bank of Egypt Club':'البنك الأهلي','Sharkia ENPPI':'إنبي','Asyut Petroleum SC':'بترول أسيوط','El Ittihad SC El Iskandary':'الاتحاد السكندري','Real Betis':'ريال بيتيس','Real Sociedad':'ريال سوسيداد','Villarreal':'فياريال','Sevilla':'إشبيلية','Valencia':'فالنسيا','Athletic Club':'أتلتيك بلباو','Girona':'جيرونا','Osasuna':'أوساسونا','Celta Vigo':'سيلتا فيغو','RCD Mallorca':'مايوركا','Getafe':'خيتافي','Rayo Vallecano':'رايو فايكانو','Espanyol':'إسبانيول','Deportivo Alavés':'ألافيس','Las Palmas':'لاس بالماس','Leganés':'ليغانيس','Real Valladolid':'بلد الوليد','Brighton & Hove Albion':'برايتون','West Ham United':'وست هام','Fulham':'فولهام','Wolverhampton Wanderers':'ولفرهامبتون','Everton':'إيفرتون','Crystal Palace':'كريستال بالاس','Brentford':'برينتفورد','Nottingham Forest':'نوتينغهام فورست','Bournemouth':'بورنموث','Leicester City':'ليستر سيتي','Southampton':'ساوثهامبتون','Ipswich Town':'إيبسويتش تاون','Atalanta':'أتالانتا','Bologna':'بولونيا','Fiorentina':'فيورنتينا','Lazio':'لاتسيو','Torino':'تورينو','Udinese':'أودينيزي','Genoa':'جنوى','Como':'كومو','Cagliari':'كالياري','Parma':'بارما','Empoli':'إمبولي','Hellas Verona':'فيرونا','Lecce':'ليتشي','Monza':'مونزا','Venezia':'فينيسيا','RB Leipzig':'لايبزيغ','Bayer Leverkusen':'باير ليفركوزن','VfB Stuttgart':'شتوتغارت','Eintracht Frankfurt':'آينتراخت فرانكفورت','SC Freiburg':'فرايبورغ','VfL Wolfsburg':'فولفسبورغ','Borussia Mönchengladbach':'بوروسيا مونشنغلادباخ','Werder Bremen':'فيردر بريمن','Mainz':'ماينز','TSG Hoffenheim':'هوفنهايم','FC Augsburg':'أوغسبورغ','Union Berlin':'يونيون برلين','Olympique Marseille':'مارسيليا','AS Monaco':'موناكو','Lille':'ليل','Olympique Lyon':'ليون','Nice':'نيس','Lens':'لانس','Rennes':'رين','Strasbourg':'ستراسبورغ','Toulouse':'تولوز','Nantes':'نانت','Ajax':'أياكس','PSV Eindhoven':'آيندهوفن','Feyenoord':'فينورد','AZ Alkmaar':'ألكمار','FC Twente':'تونتي','FC Utrecht':'أوتريخت','Benfica':'بنفيكا','FC Porto':'بورتو','Sporting CP':'سبورتينغ لشبونة','Braga':'براغا','Vitória Guimarães':'فيتوريا غيمارايش','Al-Ahli Saudi':'الأهلي السعودي','Al-Qadsiah':'القادسية','Al-Shabab':'الشباب','Al-Ettifaq':'الاتفاق','Al-Taawoun':'التعاون','Al-Fateh':'الفتح','Al-Raed':'الرائد','Al-Fayha':'الفيحاء','Al-Khaleej':'الخليج','Al-Wehda':'الوحدة','Al-Riyadh':'الرياض','Al-Okhdood':'الأخدود','Damac':'ضمك','Al-Kholood':'الخلود','Al-Orobah':'العروبة'});
 const ar=n=>AR[n]||n;
 let allMatches=[],currentLeague=null;
 const $=id=>document.getElementById(id);
@@ -119,11 +120,32 @@ async function tsdb(lg,ymdStr){
   return{key:'egy'+e.idEvent,league:lg,dt,home:ar(e.strHomeTeam),away:ar(e.strAwayTeam),hLogo:e.strHomeTeamBadge,aLogo:e.strAwayTeamBadge,hs:e.intHomeScore,as:e.intAwayScore,state:done?'post':(live?'in':'pre'),detail:done?'انتهت':(live?'مباشر الآن':'لم تبدأ'),venue:e.strVenue||''};
  });
 }
+
+const CUP_TEAMS=['الأهلي','منتخب السويس بتروجت','الزمالك','إنبي','بيراميدز','البنك الأهلي','الاتحاد السكندري','الجونة','المصري','بترول أسيوط','المقاولون العرب','القناة','زد','سموحة','كهرباء الإسماعيلية','سيراميكا كليوباترا'];
+// مباريات دور الـ16 في كأس مصر 2026-2027 (النتائج والمواعيد المعلنة)، وتندمج مع أي تحديث تلقائي يظهر من المصدر.
+const CUP_FIXTURES=[
+ {d:'2026-11-18',home:'الجونة',away:'الاتحاد السكندري',hs:0,as:1},
+ {d:'2026-11-19',home:'المصري',away:'بترول أسيوط',hs:3,as:0},
+ {d:'2026-11-19',home:'المقاولون العرب',away:'القناة',hs:1,as:1,detail:'انتهت • المقاولون كسب بركلات الترجيح 5-3'},
+ {d:'2026-11-19',home:'زد',away:'سموحة',hs:1,as:0},
+ {d:'2026-11-20',home:'كهرباء الإسماعيلية',away:'سيراميكا كليوباترا',hs:2,as:3},
+ {d:'2026-12-31',home:'بيراميدز',away:'البنك الأهلي',hs:1,as:0},
+ {d:'2026-12-31',home:'الزمالك',away:'إنبي',hs:0,as:1},
+ {d:'2027-01-01',utc:'2027-01-01T15:00:00Z',home:'الأهلي',away:'منتخب السويس بتروجت',venue:'استاد السلام',note:'دور الـ16 • 📺 أون سبورت'}
+];
+function cupLocal(lg){
+ return CUP_FIXTURES.map((f,i)=>{
+  const dt=f.utc?new Date(f.utc):new Date(f.d+'T12:00:00Z');
+  const done=f.hs!=null||dt.getTime()+150*60e3<Date.now();
+  return{key:'egy.cup-local-'+i,league:lg,dt,home:f.home,away:f.away,hLogo:'',aLogo:'',hs:f.hs,as:f.as,state:done?'post':'pre',detail:f.detail||(done?'انتهت':'لم تبدأ'),venue:f.venue||'',note:f.note||'دور الـ16',noTime:!f.utc};
+ });
+}
 function renderHome(){
  $('leagueGrid').innerHTML=LEAGUES.map(lg=>'<button class="lcard" data-lg="'+lg.id+'" style="background:'+lg.color+'">'+'<span class="licon">'+lg.icon+'</span>'+lg.name+'<small>ماتشات النهارده وبكرة وبعده • دوس هنا</small></button>').join('');
 }
 async function fetchTeams(lg,upcoming){
  if(lg.id==='egy')return EGY_TEAMS.map(name=>({name,logo:''}));
+ if(lg.id==='egy.cup')return CUP_TEAMS.map(name=>({name,logo:''}));
  try{
   const r=await fetch('https://site.api.espn.com/apis/site/v2/sports/soccer/'+lg.id+'/teams?limit=100');
   if(r.ok){
@@ -161,9 +183,15 @@ async function openLeague(lg){
  const fetchDays=[-1,0,1,2,3,4,5,6,7,8].map(n=>addDays(today,n));
  const res=await Promise.allSettled(fetchDays.map(d=>lg.type==='tsdb'?tsdb(lg,d):espn(lg,d)));
  const seen=new Set();
- const upcoming=res.flatMap(r=>r.status==='fulfilled'?r.value:[])
-  .filter(m=>{if(seen.has(m.key))return false;seen.add(m.key);return true})
-  .sort((a,b)=>a.dt-b.dt);
+ let upcoming=res.flatMap(r=>r.status==='fulfilled'?r.value:[])
+  .filter(m=>{if(seen.has(m.key))return false;seen.add(m.key);return true});
+ if(lg.type==='cup'){
+  for(const m of cupLocal(lg)){
+   const dup=upcoming.some(x=>cairoYMD(x.dt)===cairoYMD(m.dt)&&((x.home===m.home&&x.away===m.away)||(x.home.includes('الأهلي')&&m.home==='الأهلي'&&x.away.includes('بتروج'))));
+   if(!dup)upcoming.push(m);
+  }
+ }
+ upcoming.sort((a,b)=>a.dt-b.dt);
  allMatches=upcoming.filter(m=>days.includes(cairoYMD(m.dt)));
  const teams=await fetchTeams(lg,upcoming);
  if(currentLeague!==lg)return;
@@ -187,9 +215,10 @@ function renderLeague(days){
    const tz=TZ[m.league.id];
    const mid=m.state==='pre'
     ?dualTime(m)
-    :'<div class="score">'+(m.hs==null?'-':m.hs)+' - '+(m.as==null?'-':m.as)+'</div><div class="status '+(m.state==='in'?'live':'')+'">'+(m.state==='in'?'🔴 مباشر الآن • ':'')+m.detail+'</div><div class="status">بدأت '+fmtTime(m.dt)+' بتوقيت مصر'+(tz&&tz[0]!=='Africa/Cairo'?' • '+fmtTime(m.dt,tz[0])+' '+tz[1]:'')+'</div>';
+    :'<div class="score">'+(m.hs==null?'-':m.hs)+' - '+(m.as==null?'-':m.as)+'</div><div class="status '+(m.state==='in'?'live':'')+'">'+(m.state==='in'?'🔴 مباشر الآن • ':'')+m.detail+'</div>'+(m.noTime?'':'<div class="status">بدأت '+fmtTime(m.dt)+' بتوقيت مصر'+(tz&&tz[0]!=='Africa/Cairo'?' • '+fmtTime(m.dt,tz[0])+' '+tz[1]:'')+'</div>');
    html+='<div class="match"><div class="teams"><div class="team">'+(m.hLogo?'<img src="'+m.hLogo+'" alt="">':'')+m.home+'</div><div class="mid">'+mid+'</div><div class="team">'+(m.aLogo?'<img src="'+m.aLogo+'" alt="">':'')+m.away+'</div></div>'
     +(m.venue?'<div class="meta">🏟️ '+m.venue+'</div>':'')
+    +(m.note?'<div class="meta">'+m.note+'</div>':'')
     +'<div class="actions"><button onclick="remind(\''+m.key+'\')">🔔 نبّهني قبلها</button><button onclick="toCalendar(\''+m.key+'\')">📅 للتقويم</button></div></div>';
   }
  });
